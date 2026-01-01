@@ -1,0 +1,38 @@
+replicaCount: 1
+image:
+  repository: shukritech/python-app-2
+  pullPolicy: IfNotPresent
+  tag: python-app-2-dev-latest
+imagePullSecrets: []
+nameOverride: ''
+fullnameOverride: ''
+podAnnotations: {}
+podLabels: {}
+podSecurityContext: {}
+securityContext: {}
+service:
+  type: ClusterIP
+  port: 5000
+ingress:
+  enabled: true
+  hosts:
+    - host: python-app-2-dev.test.com
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+resources: 
+  requests:
+    memory: "128Mi"
+    cpu: "100m"
+volumes: []
+volumeMounts: []
+nodeSelector: {}
+tolerations: []
+affinity: {}
+autoscaling:
+  enabled: false
+serviceAccount:
+  create: false
+httpRoute:
+  enabled: false
